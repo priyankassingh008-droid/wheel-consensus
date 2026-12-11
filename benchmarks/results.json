@@ -1,0 +1,134 @@
+{
+  "artifacts": {
+    "nmslib-2.1.1-cp35-cp35m-macosx_10_14_x86_64.whl": "c22ffc3376d41b4b4e63d89ec5db2cf2e2051881827d658c94632800bed87e5b",
+    "nmslib-2.1.1-cp39-cp39-manylinux2014_aarch64.whl": "3681e3e9160fa9661192c19202402e22151e016cf365621609ae5ca4a4677d21"
+  },
+  "baseline": "reimplementation of Package Autopsy raw Requires-Dist set comparison",
+  "baseline_source": "https://github.com/lupaxa-developers-toolbox/package-autopsy/blob/981f4bfce35edbda32167a16ee0cec2d0b9ccd8b/src/lupaxa/package_autopsy/diff.py#L46-L48",
+  "cases": [
+    {
+      "baseline_raw_pair_changed": true,
+      "case": "pypi-nmslib-2.1.1",
+      "cli_affected_targets": [
+        "linux-aarch64-py39",
+        "macos-x86_64-py35"
+      ],
+      "cli_exit": 1,
+      "differences": [
+        {
+          "expected_only": [
+            "numpy>=1.10"
+          ],
+          "expected_wheel": "nmslib-2.1.1-cp39-cp39-manylinux2014_aarch64.whl",
+          "other_only": [
+            "numpy<1.17,>=1.10"
+          ],
+          "other_wheel": "nmslib-2.1.1-cp35-cp35m-macosx_10_14_x86_64.whl",
+          "target": "linux-aarch64-py39"
+        },
+        {
+          "expected_only": [
+            "numpy<1.17,>=1.10"
+          ],
+          "expected_wheel": "nmslib-2.1.1-cp35-cp35m-macosx_10_14_x86_64.whl",
+          "other_only": [
+            "numpy>=1.10"
+          ],
+          "other_wheel": "nmslib-2.1.1-cp39-cp39-manylinux2014_aarch64.whl",
+          "target": "macos-x86_64-py35"
+        }
+      ],
+      "expected_affected_targets": [
+        "linux-aarch64-py39",
+        "macos-x86_64-py35"
+      ],
+      "raw_left_only": [
+        "numpy (<1.17,>=1.10.0) ; python_version == \"2.7\"",
+        "numpy (>=1.10.0) ; python_version >= \"3.5\""
+      ],
+      "raw_right_only": [
+        "numpy (<1.17,>=1.10.0)",
+        "numpy (>=1.10.0)"
+      ],
+      "source": "PyPI"
+    },
+    {
+      "baseline_raw_pair_changed": false,
+      "case": "identical-reordered",
+      "cli_affected_targets": [],
+      "cli_exit": 0,
+      "differences": [],
+      "expected_affected_targets": [],
+      "raw_left_only": [],
+      "raw_right_only": [],
+      "source": "synthetic control"
+    },
+    {
+      "baseline_raw_pair_changed": true,
+      "case": "equivalent-spelling",
+      "cli_affected_targets": [],
+      "cli_exit": 0,
+      "differences": [],
+      "expected_affected_targets": [],
+      "raw_left_only": [
+        "Demo_Pkg>=1"
+      ],
+      "raw_right_only": [
+        "demo-pkg >= 1"
+      ],
+      "source": "synthetic control"
+    },
+    {
+      "baseline_raw_pair_changed": true,
+      "case": "inactive-marker",
+      "cli_affected_targets": [],
+      "cli_exit": 0,
+      "differences": [],
+      "expected_affected_targets": [],
+      "raw_left_only": [
+        "legacy; python_version < \"3\""
+      ],
+      "raw_right_only": [],
+      "source": "synthetic control"
+    },
+    {
+      "baseline_raw_pair_changed": true,
+      "case": "windows-only",
+      "cli_affected_targets": [
+        "windows"
+      ],
+      "cli_exit": 1,
+      "differences": [
+        {
+          "expected_only": [
+            "colorama>=0.4"
+          ],
+          "expected_wheel": "demo_consensus-1.0-2-py3-none-any.whl",
+          "other_only": [],
+          "other_wheel": "demo_consensus-1.0-1-py3-none-any.whl",
+          "target": "windows"
+        }
+      ],
+      "expected_affected_targets": [
+        "windows"
+      ],
+      "raw_left_only": [],
+      "raw_right_only": [
+        "colorama>=0.4; sys_platform == \"win32\""
+      ],
+      "source": "synthetic control"
+    }
+  ],
+  "implementation": "CPython",
+  "machine": "x86_64",
+  "packaging_version": "26.4",
+  "pairs": 5,
+  "pairs_with_target_differences": 2,
+  "python": "3.12.14",
+  "raw_flags_with_no_target_difference": 2,
+  "raw_pair_flags": 4,
+  "system": "Linux",
+  "target_witnesses": 3,
+  "targets_per_pair": 2,
+  "wheel_consensus_version": "0.1.0"
+}

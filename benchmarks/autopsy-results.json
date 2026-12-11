@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "case": "pypi-nmslib-2.1.1",
+      "dependencies": {
+        "added": [
+          "numpy (<1.17,>=1.10.0)",
+          "numpy (>=1.10.0)"
+        ],
+        "removed": [
+          "numpy (<1.17,>=1.10.0) ; python_version == \"2.7\"",
+          "numpy (>=1.10.0) ; python_version >= \"3.5\""
+        ],
+        "unchanged": [
+          "psutil",
+          "pybind11 (<2.6.2)"
+        ]
+      }
+    },
+    {
+      "case": "identical-reordered",
+      "dependencies": {
+        "added": [],
+        "removed": [],
+        "unchanged": [
+          "alpha",
+          "beta"
+        ]
+      }
+    },
+    {
+      "case": "equivalent-spelling",
+      "dependencies": {
+        "added": [
+          "demo-pkg >= 1"
+        ],
+        "removed": [
+          "Demo_Pkg>=1"
+        ],
+        "unchanged": []
+      }
+    },
+    {
+      "case": "inactive-marker",
+      "dependencies": {
+        "added": [],
+        "removed": [
+          "legacy; python_version < \"3\""
+        ],
+        "unchanged": []
+      }
+    },
+    {
+      "case": "windows-only",
+      "dependencies": {
+        "added": [
+          "colorama>=0.4; sys_platform == \"win32\""
+        ],
+        "removed": [],
+        "unchanged": []
+      }
+    }
+  ],
+  "cli_version": "package-autopsy 0.1.0"
+}

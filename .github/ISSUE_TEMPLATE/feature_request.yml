@@ -1,0 +1,22 @@
+name: Propose a change
+description: Describe a release workflow and a behavior that would help it.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow and current limitation
+      description: Who performs the check, at which step, and what decision do they need to make?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example and desired outcome
+      description: Give a small input and the information, output or exit behavior you would expect. Mark illustrative inputs as examples.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Existing workarounds
+      description: If you tried an existing tool or process, describe what it covered and what was missing.
