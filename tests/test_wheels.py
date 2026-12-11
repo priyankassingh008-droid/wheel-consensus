@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import pytest
 
@@ -25,7 +25,10 @@ def write_wheel(
     with ZipFile(path, "w", compression=ZIP_DEFLATED) as archive:
         archive.writestr(f"{directory}/METADATA", data)
         for member in other_members:
-            archive.writestr(member, b"")
+            info = ZipInfo(member)
+            # ZipInfo normalizes backslashes on Windows. Preserve the test's exact ZIP member name.
+            info.filename = member
+            archive.writestr(info, b"", compress_type=ZIP_DEFLATED)
     return path
 
 

@@ -12,21 +12,35 @@ concurrency:
 jobs:
   check-tag:
     name: Check release ref
+    permissions:
+      contents: read
+    outputs:
+      release_commit: ${{ steps.reviewed.outputs.release_commit }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require the v0.1.0 tag
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/v0.1.0
+          persist-credentials: false
+      - name: Verify the immutable v0.1.0 tag and dispatch branch
+        id: reviewed
         run: |
-          if [[ "$GITHUB_REF" != refs/tags/v0.1.0 ]]; then
-            echo "::error::Dispatch this workflow on the v0.1.0 tag."
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Dispatch from main to use the current cross-platform test harness."
             exit 1
           fi
+          commit=$(git rev-parse HEAD)
+          test "$commit" = f37b33ded5c80fe9386e0f3ab220219c774c7b28
+          echo "release_commit=$commit" >> "$GITHUB_OUTPUT"
 
   verify:
     needs: check-tag
     permissions:
       contents: read
     uses: ./.github/workflows/ci.yml
+    with:
+      release_commit: ${{ needs.check-tag.outputs.release_commit }}
 
   publish:
     name: Publish verified distributions

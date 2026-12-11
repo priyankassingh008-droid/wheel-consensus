@@ -5,6 +5,11 @@ on:
     branches: ['**']
   pull_request:
   workflow_call:
+    inputs:
+      release_commit:
+        description: "Build the distributions from this verified tag commit."
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -12,6 +17,7 @@ permissions:
 jobs:
   tests:
     name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    needs: quality
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
@@ -26,7 +32,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -e ".[dev]"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: distributions
+          path: dist/
+      - name: Install the built wheel and test dependencies
+        shell: bash
+        run: |
+          wheels=(dist/*.whl)
+          test "${#wheels[@]}" -eq 1
+          python -m pip install "./${wheels[0]}[dev]"
       - run: python -m pytest -W error
 
   quality:
@@ -36,6 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.release_commit || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -47,7 +63,7 @@ jobs:
       - run: python -m build
       - run: python -m twine check --strict dist/*
       - name: Match the reviewed release artifacts
-        if: github.ref == 'refs/tags/v0.1.0'
+        if: inputs.release_commit != ''
         working-directory: dist
         run: sha256sum --check ../release/v0.1.0.sha256
       - name: Install each distribution into a clean environment
